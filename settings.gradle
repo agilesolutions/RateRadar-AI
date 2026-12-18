@@ -1,0 +1,30 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'RateRadar-AI'
+
+include(
+    'apps:economic-mcp-server',
+    'apps:market-simulator',
+    'apps:macro-scheduler',
+    'apps:signal-correlator',
+    'apps:rate-impact-agent',
+    'apps:investigation-agent',
+    'apps:briefing-service',
+    'apps:command-api',
+    'libs:event-contracts',
+    'libs:mcp-common',
+    'libs:observability-starter',
+    'libs:test-fixtures'
+)

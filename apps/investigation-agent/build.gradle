@@ -1,0 +1,17 @@
+plugins {
+    alias(libs.plugins.spring.boot)
+}
+
+dependencies {
+        implementation libs.spring.boot.starter
+    implementation libs.spring.boot.starter.actuator
+    implementation libs.embabel.agent.starter
+    implementation libs.spring.ai.starter.mcp.client
+    implementation libs.spring.ai.starter.model.ollama
+    implementation project(':libs:event-contracts')
+    implementation project(':libs:mcp-common')
+}
+
+springBoot {
+    buildInfo()
+}

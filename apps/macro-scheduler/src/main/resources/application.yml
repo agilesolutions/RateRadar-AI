@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: rateradar-macro-scheduler
+  threads:
+    virtual:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+server:
+  port: ${SERVER_PORT:0}
+
+rateradar:
+  monitoring:
+    interval: 300000
