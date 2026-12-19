@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: central-bank-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: central-bank-mcp
+  template:
+    metadata:
+      labels:
+        app: central-bank-mcp
+    spec:
+      containers:
+        - name: central-bank-mcp
+          image: rateradar-central-bank-mcp:0.1.0
+          ports:
+            - containerPort: 8082
+          env:
+            - name: SERVER_ADDRESS
+              value: '0.0.0.0'
+            - name: RATERADAR_PROVIDER
+              value: live
+            - name: RATERADAR_MCP_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: central-bank-mcp-token
+                  key: token
+          readinessProbe:
+            tcpSocket:
+              port: 8082
+          livenessProbe:
+            tcpSocket:
+              port: 8082
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: central-bank-mcp
+spec:
+  selector:
+    app: central-bank-mcp
+  ports:
+    - port: 8082
+      targetPort: 8082
+  type: ClusterIP

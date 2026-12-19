@@ -1,0 +1,4 @@
+# Reuse the standalone gradle/libs.versions.toml entries if not already present.
+# Merge, do not duplicate, the spring-boot, spring-ai, java and commons-csv versions,
+# spring-boot-bom, spring-ai-bom, mcp-server, actuator, commons-csv, test libraries,
+# and spring-boot plugin alias. Jackson 3 is managed by the Spring Boot BOM.
