@@ -1,15 +1,19 @@
 plugins {
+    id 'java'
     alias(libs.plugins.spring.boot)
 }
-
+group = 'com.agilesolutions.rateradar'
+version = '0.1.0-SNAPSHOT'
+repositories { mavenCentral() }
+java { toolchain { languageVersion = JavaLanguageVersion.of(libs.versions.java.get()) } }
 dependencies {
-        implementation libs.spring.boot.starter.web
-    implementation libs.spring.boot.starter.actuator
-    implementation libs.spring.boot.starter.validation
-    implementation libs.spring.ai.starter.mcp.server.webmvc
-    implementation project(':libs:mcp-common')
+    implementation platform(libs.spring.boot.bom)
+    implementation platform(libs.spring.ai.bom)
+    implementation libs.mcp.server
+    implementation libs.actuator
+    implementation libs.commons.csv
+    testImplementation libs.test
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
-
-springBoot {
-    buildInfo()
-}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.compilerArgs += '-parameters' }
+tasks.named('test') { useJUnitPlatform() }
