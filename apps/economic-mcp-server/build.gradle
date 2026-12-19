@@ -1,15 +1,79 @@
 plugins {
+    id 'java'
     alias(libs.plugins.spring.boot)
+    alias(libs.plugins.jib)
+    id 'jacoco'
 }
+
+group = 'com.agilesolutions.rateradar'
+version = '0.1.0-SNAPSHOT'
+
+def commit = providers.exec {
+    commandLine 'git', 'rev-parse', '--short', 'HEAD'
+}.standardOutput.asText.get().trim()
+def branchName = providers.exec {
+    commandLine 'git', 'rev-parse', '--abbrev-ref', 'HEAD'
+}.standardOutput.asText.get().trim()
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(libs.versions.java.get()) } }
 
 dependencies {
-        implementation libs.spring.boot.starter.web
+    implementation platform(libs.spring.boot.bom)
+    implementation platform(libs.spring.ai.bom)
+    implementation libs.spring.ai.starter.mcp.server
+    implementation libs.spring.boot.starter.web
     implementation libs.spring.boot.starter.actuator
-    implementation libs.spring.boot.starter.validation
-    implementation libs.spring.ai.starter.mcp.server.webmvc
-    implementation project(':libs:mcp-common')
+    implementation libs.commons.csv
+    testImplementation libs.spring.boot.starter.test
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-springBoot {
-    buildInfo()
+bootJar {
+    archiveFileName = './application.jar'
+
+    manifest {
+        attributes(
+                'Built-by': System.properties['user.name'],
+                'Build-Timestamp': java.time.Instant.now(),
+                'Build-Revision': commit,
+                'Build-Branch': branchName,
+                'Created-by': "Gradle ${gradle.gradleVersion}",
+                'Build-JDK': "${System.properties['java.version']} ${System.properties['java.vendor']} ${System.properties['java.vm.version']}",
+                'Build-OS': "${System.properties['os.name']} ${System.properties['os.arch']} ${System.properties['os.version']}"
+        )
+    }
 }
+
+jib {
+    from {
+        image = "eclipse-temurin:25-jre"
+    }
+
+    to {
+        image = System.getenv('DOCKERHUB_REGISTRY') + "/economic-mcp-server:${version}"
+
+        auth {
+            username = System.getenv("DOCKERHUB_USERNAME") ?: ""
+            password = System.getenv("DOCKERHUB_PASSWORD") ?: ""
+        }
+    }
+
+    container {
+        ports = ['8080']
+
+        jvmFlags = [
+                '-Xms256m',
+                '-Xmx512m',
+                '-XX:+UseG1GC',
+                '-Djava.security.egd=file:/dev/./urandom'
+        ]
+
+        mainClass = 'com.agilesolutions.rateradar.economic.EconomicMcpServerApplication'
+        creationTime = 'USE_CURRENT_TIMESTAMP'
+        format = 'OCI'
+    }
+}
+
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.compilerArgs += '-parameters' }
+tasks.named('test') { useJUnitPlatform() }

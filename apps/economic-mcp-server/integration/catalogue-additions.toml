@@ -1,0 +1,5 @@
+# Merge into the existing [versions] and [libraries] sections.
+[versions]
+commons-csv = "1.14.1"
+[libraries]
+commons-csv = { module = "org.apache.commons:commons-csv", version.ref = "commons-csv" }
