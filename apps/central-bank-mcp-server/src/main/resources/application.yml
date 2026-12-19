@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: rateradar-central-bank-mcp
+  ai:
+    mcp:
+      server:
+        name: rateradar-central-bank
+        version: 0.1.0
+        type: SYNC
+        protocol: STREAMABLE
+server:
+  address: 127.0.0.1
+  port: 8082
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+rateradar:
+  provider: ${RATERADAR_PROVIDER:demo}
+  token: ${RATERADAR_MCP_TOKEN:local-dev-change-me}

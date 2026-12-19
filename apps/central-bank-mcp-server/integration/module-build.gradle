@@ -1,0 +1,13 @@
+// Example for a subproject in RateRadar-AI; merge dependencies with root catalog.
+plugins { id 'java'; alias(libs.plugins.spring.boot) }
+dependencies {
+    implementation platform(libs.spring.boot.bom)
+    implementation platform(libs.spring.ai.bom)
+    implementation libs.mcp.server
+    implementation libs.actuator
+    implementation libs.commons.csv
+    implementation 'tools.jackson.core:jackson-databind'
+    testImplementation libs.test
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+tasks.named('test') { useJUnitPlatform() }

@@ -15,16 +15,17 @@ dependencyResolutionManagement {
 rootProject.name = 'RateRadar-AI'
 
 include(
-    'apps:economic-mcp-server',
-    'apps:market-simulator',
-    'apps:macro-scheduler',
-    'apps:signal-correlator',
-    'apps:rate-impact-agent',
-    'apps:investigation-agent',
-    'apps:briefing-service',
-    'apps:command-api',
-    'libs:event-contracts',
-    'libs:mcp-common',
-    'libs:observability-starter',
-    'libs:test-fixtures'
+        'apps:economic-mcp-server',
+        'apps:central-bank-mcp-server',
+        'apps:market-simulator',
+        'apps:macro-scheduler',
+        'apps:signal-correlator',
+        'apps:rate-impact-agent',
+        'apps:investigation-agent',
+        'apps:briefing-service',
+        'apps:command-api',
+        'libs:event-contracts',
+        'libs:mcp-common',
+        'libs:observability-starter',
+        'libs:test-fixtures'
 )
