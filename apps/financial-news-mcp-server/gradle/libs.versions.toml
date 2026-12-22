@@ -1,0 +1,12 @@
+[versions]
+java = "25"
+spring-boot = "4.0.11"
+spring-ai = "2.1.1"
+[libraries]
+spring-boot-bom = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
+spring-ai-bom = { module = "org.springframework.ai:spring-ai-bom", version.ref = "spring-ai" }
+mcp-server = { module = "org.springframework.ai:spring-ai-starter-mcp-server-webmvc" }
+actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+test = { module = "org.springframework.boot:spring-boot-starter-test" }
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
