@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fx-market-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fx-market-mcp
+  template:
+    metadata:
+      labels:
+        app: fx-market-mcp
+    spec:
+      containers:
+        - name: fx-market-mcp
+          image: fx-market-mcp:0.1.0
+          ports:
+            - containerPort: 8084
+          env:
+            - name: RATERADAR_PROVIDER
+              value: demo
+            - name: RATERADAR_MCP_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: fx-market-mcp-auth
+                  key: token
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8084
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fx-market-mcp
+spec:
+  selector:
+    app: fx-market-mcp
+  ports:
+    - port: 8084
+      targetPort: 8084
