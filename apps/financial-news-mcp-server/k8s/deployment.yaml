@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: financial-news-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: financial-news-mcp
+  template:
+    metadata:
+      labels:
+        app: financial-news-mcp
+    spec:
+      containers:
+        - name: server
+          image: financial-news-mcp:0.1.0
+          ports:
+            - containerPort: 8085
+          env:
+            - name: RATERADAR_PROVIDER
+              value: rss
+            - name: RATERADAR_MCP_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: financial-news-mcp-token
+                  key: token
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8085
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8085
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 768Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: financial-news-mcp
+spec:
+  selector:
+    app: financial-news-mcp
+  ports:
+    - port: 8085
+      targetPort: 8085

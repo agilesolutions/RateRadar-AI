@@ -19,6 +19,7 @@ include(
         'apps:central-bank-mcp-server',
         'apps:bond-market-mcp-server',
         'apps:fx-market-mcp-server',
+        'apps:financial-news-mcp-server',
         'apps:market-simulator',
         'apps:macro-scheduler',
         'apps:signal-correlator',
