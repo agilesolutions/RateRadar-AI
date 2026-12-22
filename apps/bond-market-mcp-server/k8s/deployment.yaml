@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bond-market-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: bond-market-mcp}
+  template:
+    metadata:
+      labels: {app: bond-market-mcp}
+    spec:
+      containers:
+        - name: server
+          image: bond-market-mcp:0.1.0
+          ports:
+            - containerPort: 8083
+          env:
+            - name: RATERADAR_PROVIDER
+              value: treasury
+            - name: RATERADAR_MCP_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: bond-mcp-auth
+                  key: token
+          readinessProbe:
+            httpGet: {path: /actuator/health, port: 8083}
+          livenessProbe:
+            httpGet: {path: /actuator/health, port: 8083}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: '1', memory: 768Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bond-market-mcp
+spec:
+  selector: {app: bond-market-mcp}
+  ports:
+    - port: 8083
+      targetPort: 8083

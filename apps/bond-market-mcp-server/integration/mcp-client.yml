@@ -1,0 +1,11 @@
+# Merge into the MCP host's application.yml (Spring AI client starter required).
+spring:
+  ai:
+    mcp:
+      client:
+        streamable-http:
+          connections:
+            bond-market:
+              url: http://localhost:8083
+              endpoint: /mcp
+# Configure Authorization: Bearer <token> on the host's HTTP client if enabled.

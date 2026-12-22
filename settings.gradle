@@ -17,6 +17,7 @@ rootProject.name = 'RateRadar-AI'
 include(
         'apps:economic-mcp-server',
         'apps:central-bank-mcp-server',
+        'apps:bond-market-mcp-server',
         'apps:market-simulator',
         'apps:macro-scheduler',
         'apps:signal-correlator',
