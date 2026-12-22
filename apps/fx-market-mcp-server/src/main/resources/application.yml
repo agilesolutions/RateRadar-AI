@@ -1,0 +1,22 @@
+server:
+  port: ${SERVER_PORT:8084}
+spring:
+  application:
+    name: fx-market-mcp
+  ai:
+    mcp:
+      server:
+        name: fx-market-mcp
+        version: 0.1.0
+        type: SYNC
+        protocol: STREAMABLE
+        streamable-http:
+          mcp-endpoint: /mcp
+rateradar:
+  provider: ${RATERADAR_PROVIDER:demo}
+  mcp-token: ${RATERADAR_MCP_TOKEN:}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
