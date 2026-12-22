@@ -1,0 +1,4 @@
+// Add to the root settings.gradle of RateRadar AI
+include 'apps:bond-market-mcp'
+// Copy this project's src/ and build.gradle into apps/bond-market-mcp.
+// Merge version catalog entries from gradle/libs.versions.toml into the root catalog.
