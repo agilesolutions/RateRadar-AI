@@ -1,7 +1,7 @@
 [versions]
 java = "25"
 gradle = "9.9.4"
-spring-boot = "4.0.11"
+spring-boot = "4.2.1"
 spring-ai = "2.1.1"
 embabel = "1.5.1"
 dependency-management = "1.1.7"
@@ -28,6 +28,8 @@ spring-ai-starter-model-openai = { module = "org.springframework.ai:spring-ai-st
 
 spring-kafka = { module = "org.springframework.kafka:spring-kafka", version.ref = "spring-kafka" }
 embabel-agent-starter = { module = "com.embabel.agent:embabel-agent-starter", version.ref = "embabel" }
+
+lombok = { module = "org.projectlombok:lombok", version = "1.18.44" }
 
 testcontainers-junit-jupiter = { module = "org.testcontainers:junit-jupiter", version.ref = "testcontainers" }
 testcontainers-postgresql = { module = "org.testcontainers:postgresql", version.ref = "testcontainers" }
