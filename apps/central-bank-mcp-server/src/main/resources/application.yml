@@ -6,8 +6,8 @@ spring:
       server:
         name: rateradar-central-bank
         version: 0.1.0
-        type: SYNC
-        protocol: STREAMABLE
+        type: sync
+        protocol: streamable
 server:
   address: 127.0.0.1
   port: 8082

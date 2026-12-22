@@ -23,6 +23,8 @@ dependencies {
     implementation libs.spring.ai.starter.mcp.server
     implementation libs.spring.boot.starter.web
     implementation libs.spring.boot.starter.actuator
+    compileOnly libs.lombok
+    annotationProcessor libs.lombok
     implementation libs.commons.csv
     testImplementation libs.spring.boot.starter.test
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
